@@ -1,0 +1,1793 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Time Capsule — New Year 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f2eee7;
+  --paper-dark: #e9e0d4;
+  --paper-light: #fbf8f1;
+  --ink: #352e29;
+  --muted: #82756a;
+  --red: #895b55;
+  --red-light: #bd9185;
+  --line: #c9bbae;
+  --shadow: rgba(63,48,37,.13);
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+button { font:inherit; }
+
+.paper-texture {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:100;
+  opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(ellipse at center,#faf7f0 0%,#f1ebe2 75%,#e9e0d5 100%);
+}
+
+/* FLOATING VECTOR ORNAMENTS */
+
+.decorations {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+
+.float {
+  position:absolute;
+  width:var(--size,35px);
+  animation:drift var(--duration,9s) ease-in-out infinite;
+  animation-delay:var(--delay,0s);
+  opacity:.65;
+}
+
+.float svg { width:100%; height:auto; }
+
+@keyframes drift {
+  0%,100% { transform:translate(0,0) rotate(-7deg); }
+  25% { transform:translate(13px,-17px) rotate(7deg); }
+  50% { transform:translate(-8px,-28px) rotate(-4deg); }
+  75% { transform:translate(12px,-12px) rotate(9deg); }
+}
+
+.f1 { top:17%;left:6%;--size:37px;--duration:10s; }
+.f2 { top:29%;right:8%;--size:27px;--duration:8s; }
+.f3 { bottom:15%;left:9%;--size:35px;--duration:11s; }
+.f4 { bottom:22%;right:8%;--size:40px;--duration:9s; }
+.f5 { top:9%;right:25%;--size:22px;--duration:7s; }
+.f6 { bottom:8%;left:48%;--size:24px;--duration:10s; }
+.f7 { top:65%;left:20%;--size:20px;--duration:8s; }
+.f8 { top:48%;right:18%;--size:26px;--duration:12s; }
+
+.doodle {
+  position:absolute;
+  color:#9d8170;
+  font:20px 'Caveat',cursive;
+  animation:drift 11s ease-in-out infinite;
+  opacity:.7;
+}
+
+.d1 { left:3%;top:48%; }
+.d2 { right:4%;top:68%; }
+.d3 { right:18%;top:12%; }
+.d4 { left:18%;bottom:7%; }
+
+/* HEADER */
+
+header {
+  height:55px;
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 6%;
+  z-index:20;
+  border-bottom:1px solid #aa98852b;
+  background:#f2eee7c9;
+  backdrop-filter:blur(8px);
+}
+
+.brand {
+  font-size:9px;
+  letter-spacing:3px;
+  font-weight:600;
+}
+
+.brand span { color:var(--red); }
+
+.music-button {
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--ink);
+  padding:8px 13px;
+  border-radius:30px;
+  font-size:9px;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+
+/* PAGE SYSTEM */
+
+main {
+  position:relative;
+  height:100vh;
+}
+
+.page {
+  position:absolute;
+  inset:55px 0 58px;
+  overflow-y:auto;
+  padding:35px 22px;
+  display:flex;
+  justify-content:center;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(15px);
+  transition:opacity .65s ease,transform .65s ease,visibility .65s;
+}
+
+.page.active {
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.page-inner {
+  width:min(850px,100%);
+  min-height:100%;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  padding:20px 0 35px;
+  z-index:2;
+}
+
+.eyebrow {
+  font-size:8px;
+  letter-spacing:3px;
+  font-weight:600;
+  color:#85766a;
+}
+
+.hand {
+  font-family:'Caveat',cursive;
+  color:var(--red);
+}
+
+.serif { font-family:'Playfair Display',serif; }
+
+.heading {
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.heading h1 {
+  font:400 clamp(35px,5.5vw,59px)/1.15 'Playfair Display',serif;
+  margin:13px 0;
+}
+
+.heading h1 em { color:var(--red); }
+
+.heading p {
+  font:italic 13px 'Playfair Display',serif;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.small-icon {
+  width:38px;
+  height:38px;
+  margin-bottom:10px;
+}
+
+/* PAPER CARD */
+
+.paper-card {
+  background:
+    linear-gradient(135deg,#fbf8f1,#eee5d9);
+  border:1px solid #d6c9b9;
+  box-shadow:4px 7px 18px var(--shadow);
+  position:relative;
+}
+
+.paper-card::after {
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid #c5b4a17a;
+  pointer-events:none;
+}
+
+.tape {
+  position:absolute;
+  width:65px;
+  height:19px;
+  background:#c7b19a88;
+  z-index:4;
+  transform:rotate(-7deg);
+}
+
+/* COVER */
+
+.cover-heading {
+  text-align:center;
+  margin-bottom:15px;
+}
+
+.house-icon {
+  width:47px;
+  height:47px;
+  margin-bottom:8px;
+}
+
+.cover-heading .promise {
+  font:italic 17px 'Caveat',cursive;
+  color:#88776c;
+}
+
+.cover-heading h1 {
+  font:400 clamp(30px,5vw,48px)/1.2 'Playfair Display',serif;
+  margin:14px 0 9px;
+}
+
+.cover-heading p {
+  font:italic 13px 'Playfair Display',serif;
+  line-height:1.7;
+  color:#71665d;
+}
+
+.envelope-wrap {
+  width:min(340px,85vw);
+  height:210px;
+  perspective:900px;
+  margin:24px auto 10px;
+  position:relative;
+}
+
+.envelope {
+  position:absolute;
+  inset:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+}
+
+.envelope-base {
+  position:absolute;
+  inset:0;
+  background:#d9c9b7;
+  box-shadow:0 8px 20px #6e58432b;
+}
+
+.envelope-letter {
+  position:absolute;
+  inset:10px 7%;
+  background:#fffaf1;
+  padding:22px 12px;
+  transition:1s;
+  z-index:2;
+  text-align:center;
+}
+
+.envelope-letter h2 {
+  font:italic 25px 'Playfair Display',serif;
+  margin:10px;
+}
+
+.envelope-letter p {
+  font:20px 'Caveat',cursive;
+  color:var(--red);
+  line-height:1.5;
+}
+
+.envelope-flap {
+  position:absolute;
+  inset:0;
+  background:#bda18d;
+  clip-path:polygon(0 0,100% 0,50% 67%);
+  transform-origin:top;
+  transition:.9s;
+  z-index:4;
+}
+
+.envelope-front {
+  position:absolute;
+  inset:0;
+  background:#e6d6c4;
+  clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);
+  z-index:3;
+}
+
+.stamp {
+  position:absolute;
+  z-index:6;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:57px;
+  height:57px;
+  border-radius:50%;
+  background:#875b55;
+  border:3px double #e3c9a8;
+  color:#f5e9d9;
+  font:22px 'Playfair Display',serif;
+  display:grid;
+  place-items:center;
+  box-shadow:0 3px 8px #0002;
+  animation:stampPulse 2s infinite;
+}
+
+@keyframes stampPulse {
+  50% { box-shadow:0 0 0 8px #a16f6230; }
+}
+
+.envelope.open .envelope-flap {
+  transform:rotateX(180deg);
+}
+
+.envelope.open .envelope-letter {
+  transform:translateY(-95px);
+  z-index:6;
+}
+
+.envelope.open .stamp {
+  opacity:0;
+}
+
+.cover-hint {
+  font:20px 'Caveat',cursive;
+  color:#927d70;
+  margin:12px 0;
+}
+
+.primary-button {
+  border:1px solid #a58b77;
+  background:#e8ddd0;
+  color:var(--ink);
+  padding:12px 22px;
+  font-size:9px;
+  letter-spacing:2px;
+  cursor:pointer;
+  box-shadow:3px 4px 0 #a9947e55;
+  transition:.3s;
+}
+
+.primary-button:hover {
+  transform:translateY(-4px) rotate(-1deg);
+  background:#ded0bf;
+}
+
+.enter-button { display:none; }
+.enter-button.show { display:inline-block; }
+
+/* NEW YEAR */
+
+.newyear-card {
+  width:min(550px,95%);
+  padding:48px 40px;
+  text-align:center;
+  transform:rotate(-.7deg);
+}
+
+.newyear-card h2 {
+  font:400 clamp(54px,9vw,88px)/.95 'Playfair Display',serif;
+  color:#443932;
+  margin:23px 0;
+}
+
+.newyear-card h2 em {
+  color:var(--red);
+}
+
+.newyear-card p {
+  font:italic 14px/2 'Playfair Display',serif;
+  color:#796a5e;
+  max-width:410px;
+  margin:auto;
+}
+
+.newyear-card .hand {
+  font-size:26px;
+  margin-top:23px;
+}
+
+.date-stamp {
+  border:1px solid #a98b78;
+  border-radius:50%;
+  width:68px;
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font:13px 'Playfair Display',serif;
+  line-height:1.5;
+  color:var(--red);
+  transform:rotate(10deg);
+  position:absolute;
+  right:-20px;
+  top:-23px;
+}
+
+.sparkle {
+  position:absolute;
+  font-size:25px;
+  color:#a88765;
+  animation:twinkle 2.5s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity:.3;transform:scale(.7) rotate(-15deg); }
+  to { opacity:1;transform:scale(1.15) rotate(15deg); }
+}
+
+/* GALLERY */
+
+.gallery-intro {
+  max-width:510px;
+  text-align:center;
+  margin-bottom:25px;
+  font:italic 13px/1.8 'Playfair Display',serif;
+  color:#766b60;
+}
+
+.photo-row {
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  align-items:start;
+  margin:12px 0;
+}
+
+.photo-item {
+  position:relative;
+  background:#e9dfd1;
+  padding:8px 8px 25px;
+  border:1px solid #d5c6b5;
+  box-shadow:3px 6px 13px #55443420;
+  cursor:pointer;
+  transition:.5s;
+  animation:photoFloat 6s ease-in-out infinite;
+}
+
+.photo-item:nth-child(2) { animation-delay:-2s;transform:rotate(1deg); }
+.photo-item:nth-child(3) { animation-delay:-4s;transform:rotate(-1deg); }
+
+@keyframes photoFloat {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -9px; }
+}
+
+.photo-item:hover {
+  z-index:5;
+  scale:1.05;
+  rotate:0deg;
+}
+
+.photo-item img {
+  width:100%;
+  aspect-ratio:1/1;
+  display:block;
+  object-fit:cover;
+  filter:sepia(.15) saturate(.75);
+  background:#d5c6b5;
+}
+
+.photo-caption {
+  position:absolute;
+  bottom:5px;
+  left:0;
+  width:100%;
+  text-align:center;
+  font:17px 'Caveat',cursive;
+  color:#716055;
+}
+
+.gallery-bottom {
+  text-align:center;
+  margin-top:18px;
+}
+
+.gallery-bottom p {
+  font:21px 'Caveat',cursive;
+  color:var(--red);
+}
+
+.location {
+  font-size:8px;
+  letter-spacing:2px;
+  color:#897a6d;
+  margin-top:8px;
+}
+
+/* TYPEWRITER */
+
+.letter-paper {
+  width:min(620px,95%);
+  padding:40px 45px;
+  transform:rotate(.5deg);
+}
+
+.letter-meta {
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #cbb9a7;
+  padding-bottom:12px;
+  font-size:8px;
+  letter-spacing:2px;
+  color:#907d6d;
+}
+
+.letter-paper h2 {
+  font:italic 29px 'Playfair Display',serif;
+  margin:24px 0 18px;
+}
+
+.typewriter {
+  min-height:230px;
+  font:14px/2 'Playfair Display',serif;
+  color:#65574d;
+  white-space:pre-wrap;
+}
+
+.typewriter::after {
+  content:"";
+  display:inline-block;
+  width:2px;
+  height:14px;
+  background:#946b60;
+  animation:blink .7s infinite;
+}
+
+@keyframes blink { 50% { opacity:0; } }
+
+.signature {
+  font:26px 'Caveat',cursive;
+  color:var(--red);
+  margin-top:20px;
+  opacity:0;
+  transition:opacity 1.5s;
+}
+
+.replay-button {
+  margin-top:20px;
+  border:0;
+  background:none;
+  color:#94776a;
+  font-size:9px;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+
+/* MULTIPLE CHOICE QUESTION */
+
+.question-intro {
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.question-intro p {
+  font:italic 13px 'Playfair Display',serif;
+  color:#87776a;
+  margin-top:8px;
+}
+
+.question-paper {
+  width:min(650px,96%);
+  padding:35px 35px 30px;
+  text-align:center;
+  transform:rotate(-.4deg);
+}
+
+.question-number {
+  font-size:8px;
+  letter-spacing:3px;
+  color:#967e6e;
+}
+
+.question-paper h2 {
+  font:400 clamp(25px,4vw,36px) 'Playfair Display',serif;
+  margin:15px 0;
+}
+
+.question-text {
+  font:23px 'Caveat',cursive;
+  color:var(--red);
+  line-height:1.5;
+  margin:14px auto 23px;
+  max-width:480px;
+}
+
+.options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  margin-top:18px;
+}
+
+.option-card {
+  position:relative;
+  min-height:75px;
+  padding:15px 12px;
+  background:#f7f1e7;
+  border:1px solid #d2c2b1;
+  color:#5a4d43;
+  cursor:pointer;
+  box-shadow:3px 5px 9px #59473717;
+  font:13px 'Playfair Display',serif;
+  transition:.35s;
+  animation:optionFloat 5s ease-in-out infinite;
+}
+
+.option-card:nth-child(2) { animation-delay:-1.3s; }
+.option-card:nth-child(3) { animation-delay:-2.5s; }
+.option-card:nth-child(4) { animation-delay:-3.8s; }
+
+@keyframes optionFloat {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -6px; }
+}
+
+.option-card:hover:not(:disabled) {
+  background:#e8dacf;
+  transform:translateY(-4px) rotate(-1deg);
+  border-color:#a98979;
+}
+
+.option-card.selected {
+  background:#e6d6c8;
+  border:1px solid var(--red);
+}
+
+.option-card.correct {
+  background:#e6e9dc;
+  border-color:#84916f;
+  color:#526347;
+}
+
+.option-card.wrong {
+  background:#f0e0db;
+  border-color:#b27b70;
+}
+
+.option-card:disabled { cursor:default; }
+
+.option-letter {
+  display:block;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#a58c78;
+  margin-bottom:7px;
+}
+
+.question-feedback {
+  display:none;
+  margin-top:20px;
+  padding:17px;
+  border-top:1px dashed #c8b6a4;
+  font:20px 'Caveat',cursive;
+  color:var(--red);
+  line-height:1.5;
+}
+
+.question-feedback.show {
+  display:block;
+  animation:fadeUp .6s both;
+}
+
+@keyframes fadeUp {
+  from { opacity:0;transform:translateY(10px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+.question-reset {
+  display:none;
+  margin-top:12px;
+  border:0;
+  background:none;
+  color:#89776a;
+  font-size:9px;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+
+/* CLOSING */
+
+.closing-paper {
+  width:min(590px,95%);
+  padding:45px 40px;
+  text-align:center;
+  transform:rotate(.5deg);
+}
+
+.closing-paper h2 {
+  font:italic clamp(37px,6vw,58px) 'Playfair Display',serif;
+  color:var(--red);
+  margin:20px 0;
+}
+
+.closing-paper p {
+  font:13px/2 'Playfair Display',serif;
+  color:#716257;
+  margin-top:12px;
+}
+
+.closing-signature {
+  font:26px 'Caveat',cursive;
+  color:#9a6d62;
+  margin-top:22px;
+}
+
+.gift-button {
+  margin-top:25px;
+  border:1px solid #a88a76;
+  background:#e8ddd0;
+  color:#4b4037;
+  padding:13px 22px;
+  font-size:9px;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.gift-button:hover {
+  transform:translateY(-4px);
+}
+
+.gift-message {
+  display:none;
+  border-top:1px dashed #c9b5a1;
+  margin-top:25px;
+  padding-top:22px;
+  font:22px/1.6 'Caveat',cursive;
+  color:var(--red);
+}
+
+.gift-message.show {
+  display:block;
+  animation:fadeUp 1s both;
+}
+
+/* NAVIGATION */
+
+.navigation {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: auto;
+  height: 38px;
+  padding: 0 13px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  background: rgba(250, 247, 240, .88);
+  border: 1px solid #cbbbaa;
+  border-radius: 30px;
+
+  box-shadow: 0 4px 15px rgba(63,48,37,.09);
+  backdrop-filter: blur(8px);
+
+  z-index: 20;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: #79675a;
+
+  width: 23px;
+  height: 23px;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 13px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-btn:hover {
+  color: #a16e63;
+  transform: scale(1.2);
+}
+
+.nav-btn:disabled {
+  opacity: .25;
+  cursor: default;
+}
+
+.progress {
+  width: 65px;
+  height: 2px;
+  background: #d5cabe;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: #986e62;
+  transition: .5s;
+}
+
+.page-count {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #88776a;
+}
+/* PHOTO MODAL */
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#28221edb;
+  z-index:90;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+
+.modal.show { display:flex; }
+
+.modal img {
+  max-width:90%;
+  max-height:82vh;
+  padding:10px 10px 30px;
+  background:#faf6ed;
+  box-shadow:0 15px 50px #0005;
+}
+
+.modal-close {
+  position:absolute;
+  top:20px;
+  right:25px;
+  background:none;
+  border:0;
+  color:white;
+  font-size:32px;
+  cursor:pointer;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+  header { padding:0 18px; }
+  .brand { font-size:8px;letter-spacing:2px; }
+
+  .page { padding:22px 15px; }
+
+  .cover-heading h1 { font-size:35px; }
+
+  .newyear-card { padding:40px 23px; }
+  .newyear-card h2 { font-size:61px; }
+
+  .photo-row { gap:8px; }
+  .photo-item { padding:5px 5px 23px; }
+  .photo-caption { font-size:14px; }
+
+  .letter-paper { padding:32px 24px; }
+  .letter-paper h2 { font-size:25px; }
+  .typewriter { font-size:12px;min-height:280px; }
+
+  .question-paper { padding:27px 18px; }
+  .options { gap:9px; }
+  .option-card { font-size:11px;min-height:85px;padding:12px 7px; }
+
+  .closing-paper { padding:35px 22px; }
+
+  .doodle { font-size:16px; }
+  .float { opacity:.4; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="paper-texture"></div>
+
+<!-- VECTOR DECORATIONS -->
+
+<div class="decorations">
+
+  <!-- Flower -->
+  <div class="float f1">
+    <svg viewBox="0 0 100 100">
+      <g fill="#cba99a" stroke="#a98776" stroke-width="1">
+        <ellipse cx="50" cy="24" rx="12" ry="22"/>
+        <ellipse cx="50" cy="76" rx="12" ry="22"/>
+        <ellipse cx="24" cy="50" rx="22" ry="12"/>
+        <ellipse cx="76" cy="50" rx="22" ry="12"/>
+        <ellipse cx="32" cy="32" rx="12" ry="19" transform="rotate(-45 32 32)"/>
+        <ellipse cx="68" cy="68" rx="12" ry="19" transform="rotate(-45 68 68)"/>
+      </g>
+      <circle cx="50" cy="50" r="10" fill="#b18a60"/>
+    </svg>
+  </div>
+
+  <!-- Star -->
+  <div class="float f2">
+    <svg viewBox="0 0 100 100">
+      <path d="M50 2 L61 38 L98 50 L61 62 L50 98 L39 62 L2 50 L39 38Z" fill="#bda17c"/>
+    </svg>
+  </div>
+
+  <!-- Heart -->
+  <div class="float f3">
+    <svg viewBox="0 0 100 100">
+      <path d="M50 88 C-4 48 8 5 36 18 C44 22 50 33 50 33 C50 33 56 22 64 18 C92 5 104 48 50 88Z" fill="#c99c92" stroke="#9f766e" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- Bow -->
+  <div class="float f4">
+    <svg viewBox="0 0 100 100">
+      <path d="M48 47 C5 4 0 40 39 53 C4 94 35 100 50 62 C69 100 100 85 61 53 C100 38 83 4 53 47Z" fill="#c8a49b" stroke="#a98279" stroke-width="2"/>
+      <circle cx="50" cy="52" r="8" fill="#986c64"/>
+    </svg>
+  </div>
+
+  <!-- Tiny star -->
+  <div class="float f5">
+    <svg viewBox="0 0 100 100">
+      <path d="M50 2 L61 38 L98 50 L61 62 L50 98 L39 62 L2 50 L39 38Z" fill="#c4a57e"/>
+    </svg>
+  </div>
+
+  <!-- Small flower -->
+  <div class="float f6">
+    <svg viewBox="0 0 100 100">
+      <g fill="#d3b6a1" stroke="#b18b78">
+        <ellipse cx="50" cy="20" rx="12" ry="20"/>
+        <ellipse cx="50" cy="80" rx="12" ry="20"/>
+        <ellipse cx="20" cy="50" rx="20" ry="12"/>
+        <ellipse cx="80" cy="50" rx="20" ry="12"/>
+      </g>
+      <circle cx="50" cy="50" r="10" fill="#b59066"/>
+    </svg>
+  </div>
+
+  <!-- Heart -->
+  <div class="float f7">
+    <svg viewBox="0 0 100 100">
+      <path d="M50 88 C-4 48 8 5 36 18 C44 22 50 33 50 33 C50 33 56 22 64 18 C92 5 104 48 50 88Z" fill="#d0a59b"/>
+    </svg>
+  </div>
+
+  <!-- Star -->
+  <div class="float f8">
+    <svg viewBox="0 0 100 100">
+      <path d="M50 2 L61 38 L98 50 L61 62 L50 98 L39 62 L2 50 L39 38Z" fill="#c4a57e"/>
+    </svg>
+  </div>
+
+  <div class="doodle d1">little things ♡</div>
+  <div class="doodle d2">remember this ✧</div>
+  <div class="doodle d3">with love...</div>
+  <div class="doodle d4">one more page ♡</div>
+
+</div>
+
+<header>
+  <div class="brand">A LITTLE <span>TIME CAPSULE</span> ✳</div>
+  <button class="music-button" id="musicButton">♫ MUSIC OFF</button>
+</header>
+
+<audio id="bgMusic" src="assets/music.mp3" loop></audio>
+
+<main>
+
+<!-- =================================
+Bagian satu : covernyah
+================================= -->
+
+<section class="page active" id="page1">
+<div class="page-inner">
+
+  <div class="cover-heading">
+
+    <svg class="house-icon" viewBox="0 0 100 100" fill="none" stroke="#4d4138" stroke-width="3">
+      <path d="M13 43 L50 13 L87 43"/>
+      <path d="M21 39 V88 H79 V39"/>
+      <path d="M39 88 V57 H61 V88"/>
+      <rect x="29" y="47" width="13" height="13"/>
+      <rect x="58" y="47" width="13" height="13"/>
+      <path d="M34 47 V60 M29 53 H42 M63 47 V60 M58 53 H71"/>
+      <path d="M46 13 V7 H58 V20"/>
+    </svg>
+
+    <div class="promise">Our promise to you:</div>
+
+    <h1>A little time capsule.</h1>
+
+    <p>
+      To document people and their life moments,<br>
+      from the very big to the very small.
+    </p>
+
+    <div class="eyebrow" style="margin-top:15px">
+      A PERSONAL ARCHIVE · DECEMBER 2026
+    </div>
+
+  </div>
+
+  <div class="envelope-wrap">
+
+    <button class="envelope" id="envelope" aria-label="Open the letter">
+
+      <div class="envelope-base"></div>
+
+      <div class="envelope-letter">
+        <div class="eyebrow">A LETTER FOR YOU</div>
+        <h2>Dear you,</h2>
+        <p>
+          Before another chapter begins,<br>
+          there's something I want you to know.
+        </p>
+        <p style="margin-top:12px">With warmth, always. ♡</p>
+      </div>
+
+      <div class="envelope-flap"></div>
+      <div class="envelope-front"></div>
+      <div class="stamp">✳</div>
+
+    </button>
+
+  </div>
+
+  <p class="cover-hint" id="coverHint">
+    buka bagian stamp tengah suratnya ♡
+  </p>
+
+  <button class="primary-button enter-button" id="enterButton">
+    OPEN THE ARCHIVE ↗
+  </button>
+
+  <div class="hand" style="font-size:20px;margin-top:22px">
+    some memories deserve a place to stay.
+  </div>
+
+</div>
+</section>
+
+
+<!-- =================================
+Bagian dua : HAPPY NEW YEAR!!!!! chiuy
+================================= -->
+
+<section class="page" id="page2">
+<div class="page-inner">
+
+  <div class="eyebrow">01 — ANOTHER YEAR, ANOTHER PAGE</div>
+
+  <div class="heading">
+    <h1>Happy <em>New Year.</em></h1>
+    <p>A new chapter is waiting to be written.</p>
+  </div>
+
+  <article class="paper-card newyear-card">
+
+    <div class="date-stamp">01<br>JAN<br>2027</div>
+
+    <div class="eyebrow">A LITTLE WISH FOR YOU</div>
+
+    <h2>Cheers to<br><em>new beginnings.</em></h2>
+
+    <p>
+      Another year has quietly arrived.
+      Before we turn the page, I just want to wish
+      you a year filled with beautiful discoveries,
+      gentle days, and countless reasons to smile.
+    </p>
+
+    <p class="hand">
+      Here's to everything that was,<br>
+      and everything that will be. ♡
+    </p>
+
+    <span class="sparkle" style="top:12%;left:9%">✧</span>
+    <span class="sparkle" style="bottom:14%;right:10%">✳</span>
+    <span class="sparkle" style="top:50%;right:5%">✦</span>
+
+  </article>
+
+  <p class="hand" style="font-size:21px;margin-top:25px">
+    may the coming days be kind to you.
+  </p>
+
+</div>
+</section>
+
+
+<!-- =================================
+Bagian tiga : memorinyaah
+================================= -->
+
+<section class="page" id="page3">
+<div class="page-inner">
+
+  <div class="eyebrow">02 — A COLLECTION OF MEMORIES</div>
+
+  <div class="heading">
+    <h1>Our little <em>moments.</em></h1>
+    <p>From the very big to the very small.</p>
+  </div>
+
+  <p class="gallery-intro">
+    There were ordinary days that became extraordinary
+    simply because we experienced them together.
+  </p>
+
+  <div class="photo-row">
+
+    <button class="photo-item" onclick="openPhoto('assets/photo1.jpg')" style="rotate:-2deg">
+      <img src="assets/photo1.jpg" alt="Memory one">
+      <span class="photo-caption">a little moment</span>
+    </button>
+
+    <button class="photo-item" onclick="openPhoto('assets/photo2.jpg')" style="rotate:1deg">
+      <img src="assets/photo2.jpg" alt="Memory two">
+      <span class="photo-caption">somewhere in time</span>
+    </button>
+
+    <button class="photo-item" onclick="openPhoto('assets/photo3.jpg')" style="rotate:-1deg">
+      <img src="assets/photo3.jpg" alt="Memory three">
+      <span class="photo-caption">one to remember</span>
+    </button>
+
+  </div>
+
+  <div class="location">A COLLECTION OF LITTLE THINGS · 2026</div>
+
+  <div class="gallery-bottom">
+    <p>Somewhere between then and now,</p>
+    <p>we made memories worth keeping. ♡</p>
+  </div>
+
+  <div class="hand" style="font-size:17px;margin-top:14px">
+    click a photograph to take a closer look
+  </div>
+
+</div>
+</section>
+
+
+<!-- =================================
+Bagian empat : TYPEWRITER suratnyaaaw
+================================= -->
+
+<section class="page" id="page4">
+<div class="page-inner">
+
+  <div class="eyebrow">03 — THE WORDS I NEVER FINISHED</div>
+
+  <div class="heading">
+    <h1>Things left <em>unsaid.</em></h1>
+    <p>Some words take a little longer to find.</p>
+  </div>
+
+  <article class="paper-card letter-paper">
+
+    <div class="letter-meta">
+      <span>DECEMBER 31, 2026</span>
+      <span>PERSONAL LETTER Nº 01</span>
+    </div>
+
+    <h2>Dear you,</h2>
+
+    <div class="typewriter" id="typewriter"></div>
+
+    <div class="signature" id="signature">
+      With gratitude, always. ♡
+    </div>
+
+    <button class="replay-button" id="replayButton">
+      ↻ READ AGAIN
+    </button>
+
+  </article>
+
+  <p class="hand" style="font-size:19px;margin-top:20px">
+    written with a little nostalgia.
+  </p>
+
+</div>
+</section>
+
+
+<!-- =================================
+Bagian lima : Ada pertanyaanya loh ya
+================================= -->
+
+<section class="page" id="page5">
+<div class="page-inner">
+
+  <div class="eyebrow">04 — A LITTLE MEMORY TEST</div>
+
+  <div class="heading question-intro">
+    <h1>Do you <em>remember?</em></h1>
+    <p>A little question about something only we know.</p>
+  </div>
+
+  <article class="paper-card question-paper">
+
+    <div class="question-number">QUESTION Nº 001 · PRIVATE ARCHIVE</div>
+
+    <h2>Let's take a trip back.</h2>
+
+    <!-- GANTI PERTANYAAN DI SINI -->
+    <div class="question-text" id="questionText">
+      What was the place where we first spent an entire afternoon together?
+    </div>
+
+    <!-- PILIHAN JAWABAN DIBUAT DARI JAVASCRIPT -->
+    <div class="options" id="options"></div>
+
+    <div class="question-feedback" id="feedback"></div>
+
+    <button class="question-reset" id="resetQuestion">
+      ↻ TRY AGAIN
+    </button>
+
+    <div class="hand" style="font-size:18px;margin-top:22px">
+      no pressure, just a little memory. ♡
+    </div>
+
+  </article>
+
+</div>
+</section>
+
+
+<!-- =================================
+bagian 6 : CLOSING & SURPRISE
+================================= -->
+
+<section class="page" id="page6">
+<div class="page-inner">
+
+  <div class="eyebrow">05 — THE LAST PAGE</div>
+
+  <div class="heading">
+    <h1>Until then, <em>take care.</em></h1>
+    <p>Every ending leaves room for something new.</p>
+  </div>
+
+  <article class="paper-card closing-paper">
+
+    <div style="font-size:23px;color:#a88765;letter-spacing:9px">
+      ✧ ✳ ✧
+    </div>
+
+    <div class="eyebrow" style="margin-top:15px">
+      A FINAL NOTE TO YOU
+    </div>
+
+    <h2>Thank you<br>for the chapter.</h2>
+
+    <p>
+      Thank you for the conversations, the laughter,
+      the unexpected little moments, and all the
+      ordinary days that somehow became meaningful.
+    </p>
+
+    <p>
+      Maybe not every story is meant to continue forever.
+      And perhaps that's okay.
+    </p>
+
+    <p>
+      I hope the next chapter brings you happiness
+      in ways you haven't imagined yet.
+    </p>
+
+    <button class="gift-button" id="giftButton">
+      OPEN ONE LAST LITTLE GIFT ♡
+    </button>
+
+    <div class="gift-message" id="giftMessage">
+      If I could keep one thing from this year,
+      it would be the proof that we once had
+      something worth remembering.
+
+      <br><br>
+
+      But I won't ask the past to stay.
+
+      <br><br>
+
+      Go make a beautiful life.
+      I hope the world is gentle with you.
+
+      <br><br>
+
+      <span style="font-size:29px">
+        Happy New Year. ♡
+      </span>
+    </div>
+
+    <div class="closing-signature">
+      The end of a chapter, not the end of a story.
+    </div>
+
+  </article>
+
+  <button class="primary-button" style="margin-top:25px"
+    onclick="goTo(1)">
+    ↶ BACK TO THE FIRST PAGE
+  </button>
+
+</div>
+</section>
+
+</main>
+
+
+<!-- PHOTO MODAL -->
+
+<div class="modal" id="modal">
+  <button class="modal-close" onclick="closePhoto()">×</button>
+  <img src="" id="modalImage" alt="Memory photograph">
+</div>
+
+
+<!-- NAVIGATION -->
+
+<nav class="navigation">
+
+  <button class="nav-btn" id="prev" aria-label="Previous page">
+    ←
+  </button>
+
+  <div class="progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <span class="page-count" id="pageCount">01 / 06</span>
+
+  <button class="nav-btn" id="next" aria-label="Next page">
+    →
+  </button>
+
+</nav>
+
+
+<script>
+
+// ==========================================
+// 1.
+// ==========================================
+
+// SURAT TYPEWRITER
+
+const letterText = `I don't really know where to begin.
+
+Maybe with a simple thank you.
+
+Thank you for the conversations, the laughter, the unexpected little moments, and all the ordinary days that somehow became meaningful.
+
+I don't think every story needs to last forever to have mattered. Some people leave beautiful little pieces of themselves in our lives, and that's something worth appreciating.
+
+As this year comes to an end, I hope we can remember the good things without feeling the need to hold on to everything.
+
+Wherever life takes you next, I genuinely hope it treats you kindly.
+
+And if there's one thing I want you to take from this little archive, it's this: I'm glad our paths crossed.`;
+
+
+// MEMORY MULTIPLE CHOICe
+// musti diganti
+
+const memoryQuestion = {
+
+  question: "What was the place where we first spent an entire afternoon together?",
+
+  options: [
+    "A little coffee shop",
+    "The old bookstore",
+    "That familiar park",
+    "Somewhere near the beach"
+  ],
+
+  correctAnswer: 0,
+
+  correctMessage:
+    "You remembered! It's funny how the smallest details can stay with us. I hope this brought back a little smile. ♡",
+
+  wrongMessage:
+    "Not quite! But that's okay. The best part is that we still have a memory to look back on. ♡"
+
+};
+
+
+// ==========================================
+// 2. PAGE NAVgasi
+// ==========================================
+
+let currentPage = 1;
+let typingInterval = null;
+
+function goTo(page) {
+
+  page = Math.max(1,Math.min(6,page));
+
+  currentPage = page;
+
+  document.querySelectorAll('.page').forEach(section => {
+    section.classList.remove('active');
+  });
+
+  document.getElementById('page'+page).classList.add('active');
+
+  document.getElementById('pageCount').textContent =
+    String(page).padStart(2,'0')+' / 06';
+
+  document.getElementById('progressFill').style.width =
+    ((page-1)/5*100)+'%';
+
+  document.getElementById('prev').disabled = page===1;
+  document.getElementById('next').disabled = page===6;
+
+  if(page===4) {
+    setTimeout(startTypewriter,500);
+  } else {
+    clearInterval(typingInterval);
+  }
+
+}
+
+document.getElementById('prev').addEventListener('click',()=>{
+  goTo(currentPage-1);
+});
+
+document.getElementById('next').addEventListener('click',()=>{
+  goTo(currentPage+1);
+});
+
+
+// ==========================================
+// 3. COVER & LETTER
+// ==========================================
+
+const envelope = document.getElementById('envelope');
+const enterButton = document.getElementById('enterButton');
+
+let envelopeOpened = false;
+
+envelope.addEventListener('click',async()=>{
+
+  if(envelopeOpened) return;
+
+  envelopeOpened=true;
+
+  envelope.classList.add('open');
+
+  document.getElementById('coverHint').textContent =
+    'A little something, just for you. ♡';
+
+  setTimeout(()=>{
+    enterButton.classList.add('show');
+  },1100);
+
+  await startMusic();
+
+});
+
+enterButton.addEventListener('click',()=>{
+  goTo(2);
+});
+
+
+// ==========================================
+// 4. MUSIC
+// ==========================================
+
+const music = document.getElementById('bgMusic');
+const musicButton = document.getElementById('musicButton');
+
+let playing = false;
+
+async function startMusic() {
+
+  try {
+
+    await music.play();
+    playing=true;
+    updateMusicButton();
+
+  } catch(error) {
+
+    console.log('Music could not start:',error);
+
+  }
+
+}
+
+function updateMusicButton() {
+
+  musicButton.textContent =
+    playing ? '♫ MUSIC ON' : '♫ MUSIC OFF';
+
+}
+
+musicButton.addEventListener('click',async()=>{
+
+  if(playing) {
+
+    music.pause();
+    playing=false;
+
+  } else {
+
+    await startMusic();
+
+  }
+
+  updateMusicButton();
+
+});
+
+music.addEventListener('pause',()=>{
+  playing=false;
+  updateMusicButton();
+});
+
+music.addEventListener('play',()=>{
+  playing=true;
+  updateMusicButton();
+});
+
+
+// ==========================================
+// 5. TYPEWRITER EFFECT
+// ==========================================
+
+const typewriter = document.getElementById('typewriter');
+const signature = document.getElementById('signature');
+
+function startTypewriter() {
+
+  clearInterval(typingInterval);
+
+  typewriter.textContent='';
+  signature.style.opacity=0;
+
+  let index=0;
+
+  typingInterval=setInterval(()=>{
+
+    if(index<letterText.length) {
+
+      typewriter.textContent+=letterText[index];
+      index++;
+
+    } else {
+
+      clearInterval(typingInterval);
+      signature.style.opacity=1;
+
+    }
+
+  },35);
+
+}
+
+document.getElementById('replayButton').addEventListener('click',()=>{
+  startTypewriter();
+});
+
+
+// ==========================================
+// 6. GALLERY
+// ==========================================
+
+function openPhoto(src) {
+
+  const modal=document.getElementById('modal');
+  const image=document.getElementById('modalImage');
+
+  image.src=src;
+  modal.classList.add('show');
+
+}
+
+function closePhoto() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+document.getElementById('modal').addEventListener('click',e=>{
+
+  if(e.target.id==='modal') {
+    closePhoto();
+  }
+
+});
+
+
+// ==========================================
+// 7. MULTIPLE CHOICE QUESTION
+// ==========================================
+
+const optionContainer = document.getElementById('options');
+const feedback = document.getElementById('feedback');
+const resetQuestion = document.getElementById('resetQuestion');
+
+let questionAnswered = false;
+
+function renderQuestion() {
+
+  document.getElementById('questionText').textContent =
+    memoryQuestion.question;
+
+  optionContainer.innerHTML='';
+
+  feedback.classList.remove('show');
+  feedback.textContent='';
+
+  resetQuestion.style.display='none';
+  questionAnswered=false;
+
+  const letters=['A','B','C','D'];
+
+  memoryQuestion.options.forEach((option,index)=>{
+
+    const button=document.createElement('button');
+
+    button.className='option-card';
+
+    button.innerHTML=`
+      <span class="option-letter">OPTION ${letters[index]}</span>
+      ${option}
+    `;
+
+    button.addEventListener('click',()=>{
+      selectAnswer(index,button);
+    });
+
+    optionContainer.appendChild(button);
+
+  });
+
+}
+
+function selectAnswer(index,selectedButton) {
+
+  if(questionAnswered) return;
+
+  questionAnswered=true;
+
+  const buttons=optionContainer.querySelectorAll('.option-card');
+
+  buttons.forEach(button=>{
+    button.disabled=true;
+  });
+
+  const isCorrect=index===memoryQuestion.correctAnswer;
+
+  if(isCorrect) {
+
+    selectedButton.classList.add('correct');
+
+    feedback.textContent=memoryQuestion.correctMessage;
+
+  } else {
+
+    selectedButton.classList.add('wrong');
+
+    buttons[memoryQuestion.correctAnswer].classList.add('correct');
+
+    feedback.textContent=memoryQuestion.wrongMessage;
+
+  }
+
+  feedback.classList.add('show');
+  resetQuestion.style.display='inline-block';
+
+}
+
+resetQuestion.addEventListener('click',()=>{
+  renderQuestion();
+});
+
+renderQuestion();
+
+
+// ==========================================
+// 8. FINAL SURPRISE
+// ==========================================
+
+const giftButton=document.getElementById('giftButton');
+const giftMessage=document.getElementById('giftMessage');
+
+giftButton.addEventListener('click',()=>{
+
+  giftMessage.classList.toggle('show');
+
+  giftButton.textContent =
+    giftMessage.classList.contains('show')
+      ? 'A LITTLE GIFT FOR YOU ♡'
+      : 'OPEN ONE LAST LITTLE GIFT ♡';
+
+});
+
+
+// ==========================================
+// 9. KEYBOARD NAVIGATION
+// ==========================================
+
+document.addEventListener('keydown',e=>{
+
+  if(e.key==='Escape') {
+    closePhoto();
+  }
+
+  if(e.key==='ArrowRight' && currentPage<6) {
+    goTo(currentPage+1);
+  }
+
+  if(e.key==='ArrowLeft' && currentPage>1) {
+    goTo(currentPage-1);
+  }
+
+});
+
+
+// ==========================================
+// 10. INITIALIZATION
+// ==========================================
+
+goTo(1);
+
+</script>
+
+</body>
+</html>
