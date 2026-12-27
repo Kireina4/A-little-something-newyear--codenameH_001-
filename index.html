@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -272,8 +271,8 @@ main {
 }
 
 .envelope-wrap {
-  width:min(340px,85vw);
-  height:210px;
+  width:min(400px,88vw);
+  height:310px;
   perspective:900px;
   margin:24px auto 10px;
   position:relative;
@@ -298,7 +297,8 @@ main {
   position:absolute;
   inset:10px 7%;
   background:#fffaf1;
-  padding:22px 12px;
+  padding:28px 18px;
+  min-height:300px;
   transition:1s;
   z-index:2;
   text-align:center;
@@ -361,7 +361,7 @@ main {
 }
 
 .envelope.open .envelope-letter {
-  transform:translateY(-95px);
+  transform:translateY(-120px);
   z-index:6;
 }
 
@@ -535,6 +535,143 @@ main {
   margin-top:8px;
 }
 
+/* OUR LITTLE MEMORIES — MINI PAGE EXPERIENCE */
+.memories-inner { width:min(900px,100%); }
+.memory-mini-page {
+  display:none;
+  width:100%;
+  min-height:100%;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  animation:memoryPageIn .45s ease both;
+}
+.memory-mini-page.active { display:flex; }
+@keyframes memoryPageIn {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.memory-kicker {
+  color:#9a8270;
+  font-size:8px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  text-align:center;
+}
+.memory-cover-title {
+  position:relative;
+  width:min(720px,100%);
+  padding:50px 20px 42px;
+  text-align:center;
+  border-top:1px solid #c9bbae;
+  border-bottom:1px solid #c9bbae;
+  margin:24px 0;
+}
+.memory-cover-title::before,
+.memory-cover-title::after {
+  content:'✧';
+  position:absolute;
+  color:#a88765;
+  font-size:20px;
+}
+.memory-cover-title::before { top:12px; left:18px; }
+.memory-cover-title::after { bottom:12px; right:18px; }
+.memory-small-ornament { color:#a88765; font-size:22px; display:block; margin-bottom:15px; }
+.memory-cover-title h1 {
+  font:500 clamp(42px,7vw,76px)/1.12 'Playfair Display',serif;
+  letter-spacing:-2px;
+  color:#493c32;
+}
+.memory-cover-title h1 em { color:#895b55; font-weight:400; }
+.memory-cover-title p {
+  margin-top:17px;
+  font:italic 14px/1.7 'Playfair Display',serif;
+  color:#766b60;
+}
+.memory-cover-note {
+  display:block;
+  margin-top:28px;
+  font:20px 'Caveat',cursive;
+  color:#895b55;
+}
+.memory-cover-bottom {
+  margin-top:15px;
+  color:#9a8270;
+  font-size:8px;
+  letter-spacing:3px;
+}
+.memory-collection-heading { text-align:center; margin:0 0 17px; }
+.memory-collection-heading h2 {
+  margin:9px 0 5px;
+  font:500 clamp(27px,4vw,39px)/1.2 'Playfair Display',serif;
+  color:#493c32;
+}
+.memory-collection-heading p {
+  color:#766b60;
+  font:italic 12px/1.6 'Playfair Display',serif;
+}
+.memory-photo-grid {
+  width:min(700px,100%);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  align-items:stretch;
+}
+.memory-photo-card {
+  min-width:0;
+  position:relative;
+  display:block;
+  border:1px solid #d5c6b5;
+  background:#e9dfd1;
+  padding:7px 7px 25px;
+  box-shadow:3px 5px 12px #55443420;
+  cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.memory-photo-card:hover {
+  transform:translateY(-4px) scale(1.015);
+  box-shadow:4px 9px 17px #55443430;
+  z-index:2;
+}
+.memory-photo-card img {
+  width:100%;
+  aspect-ratio:1.28/1;
+  display:block;
+  object-fit:cover;
+  background:#d5c6b5;
+  filter:sepia(.12) saturate(.78);
+}
+.memory-photo-card span {
+  position:absolute;
+  bottom:5px;
+  left:3px;
+  right:3px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  text-align:center;
+  color:#716055;
+  font:16px 'Caveat',cursive;
+}
+.memory-collection-footer {
+  width:min(700px,100%);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:16px;
+  padding-top:10px;
+  border-top:1px solid #c9bbae;
+  color:#897a6d;
+  font-size:8px;
+  letter-spacing:2px;
+}
+.memory-mini-count { color:#895b55; font-weight:600; }
+.memory-click-hint {
+  margin-top:9px;
+  color:#895b55;
+  font:17px 'Caveat',cursive;
+}
+
 /* TYPEWRITER */
 
 .letter-paper {
@@ -663,15 +800,14 @@ main {
   50% { translate:0 -6px; }
 }
 
-.option-card:hover:not(:disabled) {
+.option-card:hover {
   background:#e8dacf;
   transform:translateY(-4px) rotate(-1deg);
   border-color:#a98979;
 }
 
 .option-card.selected {
-  background:#e6d6c8;
-  border:1px solid var(--red);
+  box-shadow:0 0 0 2px #c8b6a4, 3px 5px 12px #59473726;
 }
 
 .option-card.correct {
@@ -683,9 +819,8 @@ main {
 .option-card.wrong {
   background:#f0e0db;
   border-color:#b27b70;
+  color:#7a4b43;
 }
-
-.option-card:disabled { cursor:default; }
 
 .option-letter {
   display:block;
@@ -707,7 +842,70 @@ main {
 
 .question-feedback.show {
   display:block;
-  animation:fadeUp .6s both;
+  animation:fadeUp .5s both;
+}
+
+/* ANSWER MEMORY PHOTO REVEAL */
+
+.answer-memory {
+  display:none;
+  margin:14px auto 6px;
+  max-width:340px;
+  position:relative;
+  background:#e9dfd1;
+  padding:9px 9px 18px;
+  border:1px solid #d5c6b5;
+  box-shadow:3px 6px 14px #55443426;
+  transform:rotate(-1deg);
+}
+
+.answer-memory.show {
+  display:block;
+  animation:fadeUp .55s both;
+}
+
+.answer-memory-btn {
+  display:block;
+  width:100%;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  text-align:center;
+}
+
+.answer-memory img {
+  width:100%;
+  aspect-ratio:1/1;
+  display:block;
+  object-fit:cover;
+  filter:sepia(.15) saturate(.75);
+  background:#d5c6b5;
+  transition:transform .35s ease;
+}
+
+.answer-memory-btn:hover img {
+  transform:scale(1.02);
+}
+
+.answer-memory-caption {
+  margin-top:10px;
+  font:18px 'Caveat',cursive;
+  color:#716055;
+}
+
+.answer-memory-desc {
+  margin-top:6px;
+  padding:0 6px;
+  font:italic 12.5px/1.65 'Playfair Display',serif;
+  color:#65574d;
+}
+
+.answer-memory-hint {
+  margin-top:8px;
+  font-size:8px;
+  letter-spacing:2px;
+  color:#897a6d;
+  text-transform:uppercase;
 }
 
 @keyframes fadeUp {
@@ -781,6 +979,102 @@ main {
 .gift-message.show {
   display:block;
   animation:fadeUp 1s both;
+}
+
+
+
+/* NEW PAGES: PHOTO ALBUM + PIANO SURPRISE */
+.photo-album-card,
+.piano-surprise-card {
+  width:min(620px,100%);
+  text-align:center;
+  padding:clamp(30px,5vw,52px);
+  position:relative;
+  overflow:hidden;
+}
+
+.photo-album-card h2,
+.piano-surprise-card h2 {
+  font:400 clamp(29px,4vw,42px)/1.2 'Playfair Display',serif;
+  color:var(--ink);
+  margin:14px 0;
+}
+
+.photo-album-card p,
+.piano-surprise-card p {
+  color:var(--muted);
+  font:italic 13px/1.9 'Playfair Display',serif;
+  max-width:440px;
+  margin:12px auto 22px;
+}
+
+.album-link-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:12px;
+  padding:14px 23px;
+  border:1px solid #b99d80;
+  border-radius:3px;
+  background:#a98268;
+  color:#fffaf3;
+  text-decoration:none;
+  font:600 9px 'DM Sans',sans-serif;
+  letter-spacing:2px;
+  transition:transform .25s,background .25s,box-shadow .25s;
+  box-shadow:0 7px 18px #735b471c;
+}
+
+.album-link-button:hover {
+  transform:translateY(-3px);
+  background:#8f6d58;
+  box-shadow:0 10px 22px #735b4729;
+}
+
+.album-link-note {
+  margin-top:18px !important;
+  font:italic 17px 'Caveat',cursive !important;
+  color:var(--red) !important;
+}
+
+.piano-video-frame {
+  width:min(540px,100%);
+  margin:22px auto 0;
+  padding:10px;
+  background:#f8f1e6;
+  border:1px solid #d8c7b3;
+  box-shadow:0 12px 30px #5b46301c;
+  transform:rotate(-.5deg);
+}
+
+.piano-video-frame video {
+  display:block;
+  width:100%;
+  max-height:390px;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  background:#302821;
+}
+
+.piano-video-caption {
+  margin-top:12px !important;
+  margin-bottom:0 !important;
+  font:19px 'Caveat',cursive !important;
+  color:var(--red) !important;
+}
+
+.piano-placeholder-note {
+  font:10px/1.7 'DM Sans',sans-serif !important;
+  letter-spacing:.4px;
+  color:#9a897a !important;
+  margin-top:9px !important;
+}
+
+@media(max-width:600px) {
+  .photo-album-card,
+  .piano-surprise-card { padding:30px 19px; }
+  .piano-video-frame { padding:6px; }
 }
 
 /* NAVIGATION */
@@ -857,6 +1151,7 @@ main {
   letter-spacing: 1px;
   color: #88776a;
 }
+
 /* PHOTO MODAL */
 
 .modal {
@@ -872,12 +1167,36 @@ main {
 
 .modal.show { display:flex; }
 
+.modal-content {
+  max-width:min(90vw,540px);
+  max-height:88vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
 .modal img {
-  max-width:90%;
-  max-height:82vh;
-  padding:10px 10px 30px;
+  max-width:100%;
+  max-height:70vh;
+  padding:10px 10px 26px;
   background:#faf6ed;
   box-shadow:0 15px 50px #0005;
+  object-fit:contain;
+}
+
+.modal-caption {
+  margin-top:12px;
+  color:#f5ece1;
+  font:22px 'Caveat',cursive;
+  text-align:center;
+}
+
+.modal-desc {
+  margin-top:4px;
+  color:#dfd2c3;
+  font:italic 13px/1.6 'Playfair Display',serif;
+  text-align:center;
+  max-width:440px;
 }
 
 .modal-close {
@@ -915,6 +1234,17 @@ main {
   .question-paper { padding:27px 18px; }
   .options { gap:9px; }
   .option-card { font-size:11px;min-height:85px;padding:12px 7px; }
+  .answer-memory { max-width:100%; }
+  .memory-cover-title { padding:38px 12px 32px; }
+  .memory-cover-title h1 { letter-spacing:-1px; }
+  .memory-cover-title p { font-size:12px; }
+  .memory-photo-grid { gap:7px; }
+  .memory-photo-card { padding:4px 4px 21px; }
+  .memory-photo-card img { aspect-ratio:1/1; }
+  .memory-photo-card span { font-size:13px; }
+  .memory-collection-heading { margin-bottom:12px; }
+  .memory-collection-heading p { font-size:11px; }
+  .memory-collection-footer { margin-top:12px; font-size:7px; letter-spacing:1px; }
 
   .closing-paper { padding:35px 22px; }
 
@@ -1047,15 +1377,17 @@ Bagian satu : covernyah
 
     <div class="promise">Our promise to you:</div>
 
-    <h1>A little time capsule.</h1>
+    <h1>A little archive of us</h1>
 
     <p>
-      To document people and their life moments,<br>
-      from the very big to the very small.
+      A collection of the days we shared, the
+memories we made,<br>
+      and the love that
+once felt like home.
     </p>
 
     <div class="eyebrow" style="margin-top:15px">
-      A PERSONAL ARCHIVE · DECEMBER 2026
+      A story worth keeping · December 2026
     </div>
 
   </div>
@@ -1068,12 +1400,14 @@ Bagian satu : covernyah
 
       <div class="envelope-letter">
         <div class="eyebrow">A LETTER FOR YOU</div>
-        <h2>Dear you,</h2>
+        <h2>Dear, my favorite person</h2>
         <p>
-          Before another chapter begins,<br>
-          there's something I want you to know.
+          Perhaps our story isn't
+where it used to be,<br>
+          but a part of me still hopes
+there's more to it.
         </p>
-        <p style="margin-top:12px">With warmth, always. ♡</p>
+        <p style="margin-top:12px">Still, with love. ♡</p>
       </div>
 
       <div class="envelope-flap"></div>
@@ -1093,7 +1427,8 @@ Bagian satu : covernyah
   </button>
 
   <div class="hand" style="font-size:20px;margin-top:22px">
-    some memories deserve a place to stay.
+    Some memories deserve to be
+remembered.
   </div>
 
 </div>
@@ -1118,20 +1453,26 @@ Bagian dua : HAPPY NEW YEAR!!!!! chiuy
 
     <div class="date-stamp">01<br>JAN<br>2027</div>
 
-    <div class="eyebrow">A LITTLE WISH FOR YOU</div>
+    <div class="eyebrow">A LITTLE PIECE OF OUR STORY</div>
 
-    <h2>Cheers to<br><em>new beginnings.</em></h2>
+    <h2>Once,<br><em>it was us</em></h2>
 
     <p>
-      Another year has quietly arrived.
-      Before we turn the page, I just want to wish
-      you a year filled with beautiful discoveries,
-      gentle days, and countless reasons to smile.
+     Pernah ada masa ketika kamu menjadi
+bagian dari hari-hariku, notifikasi yang
+paling kutunggu, dan seseorang yang
+selalu ingin kuceritakan segala hal.
+
+Aku tidak tahu ke mana kehidupan akan
+membawa kita setelah ini, tetapi aku tahu
+bahwa segala sesuatu yang pernah kita
+lalui bersama memiliki arti yang begitu
+besar bagiku.
     </p>
 
     <p class="hand">
-      Here's to everything that was,<br>
-      and everything that will be. ♡
+      So here's a little something<br>
+      i've kept from us
     </p>
 
     <span class="sparkle" style="top:12%;left:9%">✧</span>
@@ -1149,55 +1490,45 @@ Bagian dua : HAPPY NEW YEAR!!!!! chiuy
 
 
 <!-- =================================
-Bagian tiga : memorinyaah
+PAGE 03 : OUR LITTLE MEMORIES MINI PAGES
 ================================= -->
 
 <section class="page" id="page3">
-<div class="page-inner">
+  <div class="page-inner memories-inner">
+    <div class="eyebrow">02 — A COLLECTION OF MEMORIES</div>
 
-  <div class="eyebrow">02 — A COLLECTION OF MEMORIES</div>
+    <!-- Mini page 01: title / entrance -->
+    <div class="memory-mini-page active" id="memoryIntro">
+      <span class="memory-kicker">A PERSONAL ARCHIVE · 2026</span>
+      <div class="memory-cover-title">
+        <span class="memory-small-ornament">✳</span>
+        <h1>Our Little <em>Memories.</em></h1>
+        <p>Ini ada beberapa kenangan yang
+menurutku sederhana<br>
+ namun cukup memberi bekas yang mendalam karena
+kita menjalaninya bersama.</p>
+        <span class="memory-cover-note">OUR STORY · 2026</span>
+      </div>
+      <div class="memory-cover-bottom">TURN THE PAGE TO BEGIN</div>
+    </div>
 
-  <div class="heading">
-    <h1>Our little <em>moments.</em></h1>
-    <p>From the very big to the very small.</p>
+    <!-- Mini pages 02–07: six photo collections are rendered here -->
+    <div class="memory-mini-page" id="memoryCollection" aria-live="polite">
+      <div class="memory-collection-heading">
+        <span class="memory-kicker" id="memoryCollectionKicker">A COLLECTION OF LITTLE THINGS</span>
+        <h2 id="memoryCollectionTitle">Little Things We Kept</h2>
+        <p id="memoryCollectionDescription">Some moments are small, but they stay with us.</p>
+      </div>
+
+      <div class="memory-photo-grid" id="memoryPhotoGrid"></div>
+
+      <div class="memory-collection-footer">
+        <span id="memoryCollectionLabel">COLLECTION 01 · 2026</span>
+        <span class="memory-mini-count" id="memoryMiniCount">01 / 06</span>
+      </div>
+      <p class="memory-click-hint">click a photograph to take a closer look ♡</p>
+    </div>
   </div>
-
-  <p class="gallery-intro">
-    There were ordinary days that became extraordinary
-    simply because we experienced them together.
-  </p>
-
-  <div class="photo-row">
-
-    <button class="photo-item" onclick="openPhoto('assets/photo1.jpg')" style="rotate:-2deg">
-      <img src="assets/photo1.jpg" alt="Memory one">
-      <span class="photo-caption">a little moment</span>
-    </button>
-
-    <button class="photo-item" onclick="openPhoto('assets/photo2.jpg')" style="rotate:1deg">
-      <img src="assets/photo2.jpg" alt="Memory two">
-      <span class="photo-caption">somewhere in time</span>
-    </button>
-
-    <button class="photo-item" onclick="openPhoto('assets/photo3.jpg')" style="rotate:-1deg">
-      <img src="assets/photo3.jpg" alt="Memory three">
-      <span class="photo-caption">one to remember</span>
-    </button>
-
-  </div>
-
-  <div class="location">A COLLECTION OF LITTLE THINGS · 2026</div>
-
-  <div class="gallery-bottom">
-    <p>Somewhere between then and now,</p>
-    <p>we made memories worth keeping. ♡</p>
-  </div>
-
-  <div class="hand" style="font-size:17px;margin-top:14px">
-    click a photograph to take a closer look
-  </div>
-
-</div>
 </section>
 
 
@@ -1254,8 +1585,8 @@ Bagian lima : Ada pertanyaanya loh ya
   <div class="eyebrow">04 — A LITTLE MEMORY TEST</div>
 
   <div class="heading question-intro">
-    <h1>Do you <em>remember?</em></h1>
-    <p>A little question about something only we know.</p>
+    <h1>Tentang <em>kita</em></h1>
+    <p>Kamu masih ingat? aku coba kasih pertanyaan ke kamu</p>
   </div>
 
   <article class="paper-card question-paper">
@@ -1274,12 +1605,22 @@ Bagian lima : Ada pertanyaanya loh ya
 
     <div class="question-feedback" id="feedback"></div>
 
+    <!-- FOTO & DESKRIPSI JAWABAN YANG DIKLIK -->
+    <div class="answer-memory" id="answerMemory">
+      <button type="button" class="answer-memory-btn" id="answerMemoryBtn" aria-label="View memory photo in modal">
+        <img src="" id="answerMemoryImg" alt="Answer memory photo">
+        <div class="answer-memory-caption" id="answerMemoryCaption"></div>
+        <div class="answer-memory-desc" id="answerMemoryDesc"></div>
+        <div class="answer-memory-hint">click photo to take a closer look</div>
+      </button>
+    </div>
+
     <button class="question-reset" id="resetQuestion">
-      ↻ TRY AGAIN
+      ↻ CLEAR SELECTION
     </button>
 
     <div class="hand" style="font-size:18px;margin-top:22px">
-      no pressure, just a little memory. ♡
+      feel free to click the other options to see their memories. ♡
     </div>
 
   </article>
@@ -1289,13 +1630,91 @@ Bagian lima : Ada pertanyaanya loh ya
 
 
 <!-- =================================
-bagian 6 : CLOSING & SURPRISE
+PAGE 06 : PHOTO ALBUM LINK
+GANTI URL DI href DENGAN LINK ALBUM FOTO MILIK KLIEN.
 ================================= -->
 
 <section class="page" id="page6">
 <div class="page-inner">
 
-  <div class="eyebrow">05 — THE LAST PAGE</div>
+  <div class="eyebrow">05 — A PLACE FOR THE PHOTOGRAPHS</div>
+
+  <div class="heading">
+    <h1>A little <em>photo album.</em></h1>
+    <p>Some moments deserve to be kept somewhere special.</p>
+  </div>
+
+  <article class="paper-card photo-album-card">
+    <div style="font-size:25px;color:#a88765;letter-spacing:9px">✧ ✳ ✧</div>
+    <div class="eyebrow" style="margin-top:17px">A LITTLE COLLECTION, JUST FOR YOU</div>
+    <h2>Every picture<br>has a little story.</h2>
+    <p>
+      I gathered a few photographs in one place,
+      so you can revisit them whenever you feel like it.
+    </p>
+
+    <!-- GANTI URL DI BAWAH INI DENGAN LINK GOOGLE DRIVE / GOOGLE PHOTOS / ALBUM KLIEN -->
+    <a class="album-link-button"
+       id="photoAlbumLink"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer">
+      OPEN THE PHOTO ALBUM <span aria-hidden="true">↗</span>
+    </a>
+
+    <p class="album-link-note">a little place for all those familiar moments ♡</p>
+  </article>
+
+</div>
+</section>
+
+
+<!-- =================================
+PAGE 07 : PIANO SURPRISE
+GANTI VIDEO src DENGAN REKAMAN KLIEN BERMAIN PIANO.
+================================= -->
+
+<section class="page" id="page7">
+<div class="page-inner">
+
+  <div class="eyebrow">06 — SOMETHING I MADE FOR YOU</div>
+
+  <div class="heading">
+    <h1>I have something <em>for you.</em></h1>
+    <p>A little surprise, made with you in mind.</p>
+  </div>
+
+  <article class="paper-card piano-surprise-card">
+    <div style="font-size:25px;color:#a88765;letter-spacing:9px">♫ ✧ ♫</div>
+    <div class="eyebrow" style="margin-top:17px">A LITTLE MUSICAL GIFT</div>
+    <h2>Just for you.</h2>
+    <p>
+      I wanted to give you something a little different this time.
+      So, here's a small piece of music from me to you.
+    </p>
+
+    <div class="piano-video-frame">
+      <video controls playsinline preload="metadata" poster="assets/piano-cover.jpg">
+        <source src="assets/piano-performance.mp4" type="video/mp4">
+        Your browser does not support the video element.
+      </video>
+    </div>
+    <p class="piano-video-caption">a little melody, with a little meaning ♡</p>
+    <p class="piano-placeholder-note">A small performance, saved just for this moment.</p>
+  </article>
+
+</div>
+</section>
+
+
+<!-- =================================
+PAGE 08 : CLOSING & SURPRISE
+================================= -->
+
+<section class="page" id="page8">
+<div class="page-inner">
+
+  <div class="eyebrow">07 — THE LAST PAGE</div>
 
   <div class="heading">
     <h1>Until then, <em>take care.</em></h1>
@@ -1376,7 +1795,11 @@ bagian 6 : CLOSING & SURPRISE
 
 <div class="modal" id="modal">
   <button class="modal-close" onclick="closePhoto()">×</button>
-  <img src="" id="modalImage" alt="Memory photograph">
+  <div class="modal-content">
+    <img src="" id="modalImage" alt="Memory photograph">
+    <div class="modal-caption" id="modalCaption"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+  </div>
 </div>
 
 
@@ -1392,7 +1815,7 @@ bagian 6 : CLOSING & SURPRISE
     <div class="progress-fill" id="progressFill"></div>
   </div>
 
-  <span class="page-count" id="pageCount">01 / 06</span>
+  <span class="page-count" id="pageCount">01 / 08</span>
 
   <button class="nav-btn" id="next" aria-label="Next page">
     →
@@ -1409,33 +1832,77 @@ bagian 6 : CLOSING & SURPRISE
 
 // SURAT TYPEWRITER
 
-const letterText = `I don't really know where to begin.
+const letterText = `Hai, terima kasih, ya?
 
-Maybe with a simple thank you.
+Terima kasih sudah jadi bagian paling indah di tahun ini.
 
-Thank you for the conversations, the laughter, the unexpected little moments, and all the ordinary days that somehow became meaningful.
+Terima kasih sudah membuatku merasa dicintai.
 
-I don't think every story needs to last forever to have mattered. Some people leave beautiful little pieces of themselves in our lives, and that's something worth appreciating.
+Juga, terima kasih untuk semua hal baik yang pernah kamu lakuin untukku.
 
-As this year comes to an end, I hope we can remember the good things without feeling the need to hold on to everything.
+Meski singkat, harus kuakui aku bahagia sama kamu. Bagian terbaiknya, sama kamu aku bisa jadi diri sendiri.
 
-Wherever life takes you next, I genuinely hope it treats you kindly.
+Oiya, aku minta maaf, ya?
 
-And if there's one thing I want you to take from this little archive, it's this: I'm glad our paths crossed.`;
+Maaf kalau akhirnya kita jadi seperti ini.
+
+Maaf kalau akhirnya banyak wishlist kita yang nggak terwujud.
+
+Maaf kalau kekuranganku masih banyak sekali.
+
+Maaf untuk semua rasa sakit yang kamu rasakan karena aku.
+
+Sungguh, senang sekali bisa berbagi kisah denganmu.
+
+Aku selalu berharap kita bisa bersama dalam waktu yang lebih lama lagi.
+
+Tapi sayangnya, takdir malah membuat kita jadi asing seperti ini.
+
+Aku nggak pernah benci kamu.
+
+Aku justru benci diriku yang terlalu menyayangimu.
+
+Kamu tahu, sepanjang waktu ini berjalan, aku masih nunggu kamu pulang, entah sampai kapan.
+
+Kadang aku tiba-tiba ingat hal tentang kamu.
+
+Aku kangen bawain kamu makan, aku kangen beliin kamu obat, aku kangen meluk kamu.
+
+Apa semua itu nggak berarti buat kamu?.`;
 
 
-// MEMORY MULTIPLE CHOICe
-// musti diganti
+// MEMORY MULTIPLE CHOICE
+// Setiap opsi punya label, photo, caption, dan description
 
 const memoryQuestion = {
 
   question: "What was the place where we first spent an entire afternoon together?",
 
   options: [
-    "A little coffee shop",
-    "The old bookstore",
-    "That familiar park",
-    "Somewhere near the beach"
+    {
+      label: "A little coffee shop",
+      photo: "assets/photo1.jpg",
+      caption: "warm cups & slow talks",
+      description: "Where the afternoon stretched past closing time and every small joke felt brand new."
+    },
+    {
+      label: "The old bookstore",
+      photo: "assets/photo2.jpg",
+      caption: "dusty shelves & bookmarks",
+      description: "Trading recommendations we never finished reading, just to have an excuse to stay."
+    },
+    {
+      label: "That familiar park",
+      photo: "assets/photo3.jpg",
+      caption: "late sun on the bench",
+      description: "Watching the sky turn pale gold while talking about things we hadn't planned yet."
+    },
+    {
+      label: "Somewhere near the beach",
+      photo: "assets/photo1.jpg",
+      caption: "salt air & fading tide",
+      description: "A different kind of quiet—shoes in hand, listening to the waves before heading home."
+    }
   ],
 
   correctAnswer: 0,
@@ -1444,55 +1911,192 @@ const memoryQuestion = {
     "You remembered! It's funny how the smallest details can stay with us. I hope this brought back a little smile. ♡",
 
   wrongMessage:
-    "Not quite! But that's okay. The best part is that we still have a memory to look back on. ♡"
+    "Not quite! But that's okay. Here's the memory tied to the answer you picked. ♡"
 
 };
 
 
 // ==========================================
-// 2. PAGE NAVgasi
+// 2. MAIN PAGE + OUR LITTLE MEMORIES NAVIGATION
 // ==========================================
 
 let currentPage = 1;
 let typingInterval = null;
+let memorySubPage = 0; // 0 = title page, 1–6 = photo collections
+
+const memoryCollections = [
+  {
+    title: 'The Way I See You',
+    description: 'Aku selalu suka fotoin kamu. Soalnya aku selalu bersyukur bisa punya kamu.',
+    kicker: 'A COLLECTION OF LITTLE THINGS'
+  },
+  {
+    title: 'Little PAP From You',
+    description: 'Kumpulan pap ganteng yang pernah kamu kirim ke aku. Mungkin buat kamu cuma selfie biasa, tapi aku selalu seneng tiap kali kamu ngirim foto.',
+    kicker: 'FRAGMENTS OF EVERYDAY LIFE'
+  },
+  {
+    title: 'Through My Screen',
+    description: 'Aku juga suka iseng ss muka kamu, soalnya kamu selalu ganteng hehe.',
+    kicker: 'POSTCARDS FROM THE PAST'
+  },
+  {
+    title: 'Just The Two of Us',
+    description: 'Foto-foto kita🥹 Seandainya kita bisa foto lebih banyak lagi.',
+    kicker: 'THE LITTLE IN-BETWEENS'
+  },
+  {
+    title: ' Roblox World',
+    description: 'Awal mula kita bertemu, semuanya bermula dari sini ☺️',
+    kicker: 'THINGS WORTH NOTICING'
+  },
+  {
+    title: 'Words I Kept',
+    description: 'Aku baru inget dulu kamu bisa semanis ini sama aku sebelum semuanya berubah. Seandainya waktu bisa aku ulang lagi 😔',
+    kicker: 'ONE LAST LOOK BACK'
+  }
+];
+
+const memoryCaptions = [
+  // rangkap satu
+  'Kamu anterin aku pulang',
+  'makan mie ayam di cendana!',
+  'mam di wizzmie',
+  'OTW ke CFD 😙',
+  'seneng banget hunting mesin capit',
+  'seru banget bahas politik',
+
+  // rangkap dua - little pap
+  'Habis hairdrye-an',
+  'Kamu mau OTW kerja',
+  'OTW kelja juga',
+  'pap gamtenk',
+  'Pap gamtenk terus',
+  'waktu kita makan steak',
+
+  // rangkap tiga
+  '', '', '', '', '', '',
+
+  // rangkap 4 - just two of us
+  'Aku sempro',
+  'Cafe Date',
+  'jatim park date',
+  'Nungguin Iqy di bakso Gacoan',
+  'Photobooth pertama kita🥺',
+  'Selfie sebelum kamu pulang ke Tangsel',
+
+  // rangkap 5
+  'Bolos ke atas gedung sekolah',
+  'Cosplay tenxi dan Naykilla',
+  'Di Jepang',
+  'KAPELAN AVA!',
+  'Keluber kita',
+  'Prewed ceritanya',
+
+  // rangkap 6
+  '', '', '', '', '', ''
+];
+
+function renderMemorySubPage() {
+  const intro = document.getElementById('memoryIntro');
+  const collection = document.getElementById('memoryCollection');
+  const isIntro = memorySubPage === 0;
+
+  intro.classList.toggle('active', isIntro);
+  collection.classList.toggle('active', !isIntro);
+
+  if (!isIntro) {
+    const data = memoryCollections[memorySubPage - 1];
+    document.getElementById('memoryCollectionKicker').textContent = data.kicker;
+    document.getElementById('memoryCollectionTitle').textContent = data.title;
+    document.getElementById('memoryCollectionDescription').textContent = data.description;
+    document.getElementById('memoryCollectionLabel').textContent =
+      'COLLECTION ' + String(memorySubPage).padStart(2, '0') + ' · 2026';
+    document.getElementById('memoryMiniCount').textContent =
+      String(memorySubPage).padStart(2, '0') + ' / 06';
+
+    const grid = document.getElementById('memoryPhotoGrid');
+    grid.innerHTML = '';
+    const firstPhoto = (memorySubPage - 1) * 6 + 1;
+
+    for (let i = 0; i < 6; i++) {
+      const photoNumber = firstPhoto + i;
+      const src = 'assets/photo' + photoNumber + '.jpg';
+      const caption = memoryCaptions[photoNumber - 1] || '';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'memory-photo-card';
+      button.setAttribute('aria-label', 'Open ' + caption);
+      button.innerHTML = '<img src="' + src + '" alt="Memory photograph ' + photoNumber + '" loading="lazy"><span>' + caption + '</span>';
+      button.addEventListener('click', () => {
+        openPhoto(src, caption, 'A little moment from our collection of memories.');
+      });
+      grid.appendChild(button);
+    }
+  }
+}
+
+function updateMainNavigation() {
+  document.getElementById('pageCount').textContent =
+    String(currentPage).padStart(2, '0') + ' / 08';
+  document.getElementById('progressFill').style.width =
+    ((currentPage - 1) / 7 * 100) + '%';
+  document.getElementById('prev').disabled = currentPage === 1 && memorySubPage === 0;
+  document.getElementById('next').disabled = currentPage === 8;
+}
 
 function goTo(page) {
+  page = Math.max(1, Math.min(8, page));
 
-  page = Math.max(1,Math.min(6,page));
+  if (page === 3 && currentPage === 2) {
+    memorySubPage = 0;
+    renderMemorySubPage();
+  }
 
   currentPage = page;
-
   document.querySelectorAll('.page').forEach(section => {
     section.classList.remove('active');
   });
+  document.getElementById('page' + page).classList.add('active');
+  updateMainNavigation();
 
-  document.getElementById('page'+page).classList.add('active');
-
-  document.getElementById('pageCount').textContent =
-    String(page).padStart(2,'0')+' / 06';
-
-  document.getElementById('progressFill').style.width =
-    ((page-1)/5*100)+'%';
-
-  document.getElementById('prev').disabled = page===1;
-  document.getElementById('next').disabled = page===6;
-
-  if(page===4) {
-    setTimeout(startTypewriter,500);
+  if (page === 4) {
+    setTimeout(startTypewriter, 500);
   } else {
     clearInterval(typingInterval);
   }
-
 }
 
-document.getElementById('prev').addEventListener('click',()=>{
-  goTo(currentPage-1);
-});
+function nextNavigation() {
+  if (currentPage === 3) {
+    if (memorySubPage < 6) {
+      memorySubPage++;
+      renderMemorySubPage();
+      updateMainNavigation();
+    } else {
+      goTo(4);
+    }
+    return;
+  }
+  goTo(currentPage + 1);
+}
 
-document.getElementById('next').addEventListener('click',()=>{
-  goTo(currentPage+1);
-});
+function previousNavigation() {
+  if (currentPage === 3) {
+    if (memorySubPage > 0) {
+      memorySubPage--;
+      renderMemorySubPage();
+      updateMainNavigation();
+    } else {
+      goTo(2);
+    }
+    return;
+  }
+  goTo(currentPage - 1);
+}
 
+document.getElementById('prev').addEventListener('click', previousNavigation);
+document.getElementById('next').addEventListener('click', nextNavigation);
 
 // ==========================================
 // 3. COVER & LETTER
@@ -1630,12 +2234,18 @@ document.getElementById('replayButton').addEventListener('click',()=>{
 // 6. GALLERY
 // ==========================================
 
-function openPhoto(src) {
+function openPhoto(src, caption = '', description = '') {
 
   const modal=document.getElementById('modal');
   const image=document.getElementById('modalImage');
+  const modalCaption=document.getElementById('modalCaption');
+  const modalDesc=document.getElementById('modalDesc');
 
   image.src=src;
+  modalCaption.textContent=caption;
+  modalDesc.textContent=description;
+  modalCaption.style.display=caption ? 'block' : 'none';
+  modalDesc.style.display=description ? 'block' : 'none';
   modal.classList.add('show');
 
 }
@@ -1660,8 +2270,13 @@ document.getElementById('modal').addEventListener('click',e=>{
 const optionContainer = document.getElementById('options');
 const feedback = document.getElementById('feedback');
 const resetQuestion = document.getElementById('resetQuestion');
+const answerMemory = document.getElementById('answerMemory');
+const answerMemoryBtn = document.getElementById('answerMemoryBtn');
+const answerMemoryImg = document.getElementById('answerMemoryImg');
+const answerMemoryCaption = document.getElementById('answerMemoryCaption');
+const answerMemoryDesc = document.getElementById('answerMemoryDesc');
 
-let questionAnswered = false;
+let activeMemory = null;
 
 function renderQuestion() {
 
@@ -1673,8 +2288,13 @@ function renderQuestion() {
   feedback.classList.remove('show');
   feedback.textContent='';
 
+  answerMemory.classList.remove('show');
+  answerMemoryImg.src='';
+  answerMemoryCaption.textContent='';
+  answerMemoryDesc.textContent='';
+  activeMemory=null;
+
   resetQuestion.style.display='none';
-  questionAnswered=false;
 
   const letters=['A','B','C','D'];
 
@@ -1686,7 +2306,7 @@ function renderQuestion() {
 
     button.innerHTML=`
       <span class="option-letter">OPTION ${letters[index]}</span>
-      ${option}
+      ${option.label}
     `;
 
     button.addEventListener('click',()=>{
@@ -1701,38 +2321,54 @@ function renderQuestion() {
 
 function selectAnswer(index,selectedButton) {
 
-  if(questionAnswered) return;
-
-  questionAnswered=true;
-
   const buttons=optionContainer.querySelectorAll('.option-card');
 
   buttons.forEach(button=>{
-    button.disabled=true;
+    button.classList.remove('selected','correct','wrong');
   });
 
+  const chosenOption=memoryQuestion.options[index];
   const isCorrect=index===memoryQuestion.correctAnswer;
+
+  selectedButton.classList.add('selected');
 
   if(isCorrect) {
 
     selectedButton.classList.add('correct');
-
     feedback.textContent=memoryQuestion.correctMessage;
 
   } else {
 
     selectedButton.classList.add('wrong');
-
-    buttons[memoryQuestion.correctAnswer].classList.add('correct');
-
     feedback.textContent=memoryQuestion.wrongMessage;
 
   }
 
+  activeMemory=chosenOption;
+  answerMemoryImg.src=chosenOption.photo;
+  answerMemoryImg.alt=chosenOption.caption || chosenOption.label;
+  answerMemoryCaption.textContent=chosenOption.caption || chosenOption.label;
+  answerMemoryDesc.textContent=chosenOption.description || '';
+
+  // Restart animasi fadeUp tiap ganti opsi
+  answerMemory.classList.remove('show');
+  feedback.classList.remove('show');
+  void answerMemory.offsetWidth;
+  answerMemory.classList.add('show');
   feedback.classList.add('show');
+
   resetQuestion.style.display='inline-block';
 
 }
+
+answerMemoryBtn.addEventListener('click',()=>{
+  if(!activeMemory) return;
+  openPhoto(
+    activeMemory.photo,
+    activeMemory.caption || activeMemory.label,
+    activeMemory.description || ''
+  );
+});
 
 resetQuestion.addEventListener('click',()=>{
   renderQuestion();
@@ -1770,12 +2406,14 @@ document.addEventListener('keydown',e=>{
     closePhoto();
   }
 
-  if(e.key==='ArrowRight' && currentPage<6) {
-    goTo(currentPage+1);
+  if (document.getElementById('modal').classList.contains('show')) return;
+
+  if (e.key === 'ArrowRight' && currentPage < 8) {
+    nextNavigation();
   }
 
-  if(e.key==='ArrowLeft' && currentPage>1) {
-    goTo(currentPage-1);
+  if (e.key === 'ArrowLeft' && (currentPage > 1 || (currentPage === 3 && memorySubPage > 0))) {
+    previousNavigation();
   }
 
 });
@@ -1785,6 +2423,7 @@ document.addEventListener('keydown',e=>{
 // 10. INITIALIZATION
 // ==========================================
 
+renderMemorySubPage();
 goTo(1);
 
 </script>
