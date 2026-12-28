@@ -696,13 +696,13 @@ main {
 }
 
 .typewriter {
-  min-height:230px;
+  min-height:0;
   font:14px/2 'Playfair Display',serif;
   color:#65574d;
   white-space:pre-wrap;
 }
 
-.typewriter::after {
+.typewriter.typing::after {
   content:"";
   display:inline-block;
   width:2px;
@@ -729,6 +729,47 @@ main {
   font-size:9px;
   letter-spacing:2px;
   cursor:pointer;
+}
+
+/* 3 FOTO DI SURAT (PAGE 4) */
+.letter-photos {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:24px;
+}
+
+.letter-photos button {
+  border:0;
+  padding:0;
+  background:transparent;
+  cursor:pointer;
+  transition:transform .25s ease;
+}
+
+.letter-photos button:hover {
+  transform:translateY(-3px);
+}
+
+.letter-photos img {
+  width:100%;
+  aspect-ratio:1/1;
+  display:block;
+  object-fit:cover;
+  padding:5px;
+  background:#e9dfd1;
+  border:1px solid #d5c6b5;
+  box-shadow:2px 4px 10px #5544341c;
+  filter:sepia(.12) saturate(.8);
+}
+
+@media(max-width:600px) {
+  .letter-photos {
+    gap:8px;
+  }
+  .letter-photos img {
+    padding:4px;
+  }
 }
 
 /* MULTIPLE CHOICE QUESTION */
@@ -1229,7 +1270,7 @@ main {
 
   .letter-paper { padding:32px 24px; }
   .letter-paper h2 { font-size:25px; }
-  .typewriter { font-size:12px;min-height:280px; }
+  .typewriter { font-size:12px;min-height:0; }
 
   .question-paper { padding:27px 18px; }
   .options { gap:9px; }
@@ -1555,7 +1596,23 @@ Bagian empat : TYPEWRITER suratnyaaaw
 
     <h2>Dear you,</h2>
 
-    <div class="typewriter" id="typewriter"></div>
+    <div class="typewriter" id="letterOpening"></div>
+
+    <div class="typewriter" id="letterContinuation"></div>
+
+    <div class="letter-photos" id="letterPhotos" style="display:none">
+      <button type="button" onclick="openPhoto('assets/1.jpeg')" aria-label="Buka foto surat 1">
+        <img src="assets/1.jpeg" alt="Foto surat 1">
+      </button>
+      <button type="button" onclick="openPhoto('assets/2.jpeg')" aria-label="Buka foto surat 2">
+        <img src="assets/2.jpeg" alt="Foto surat 2">
+      </button>
+      <button type="button" onclick="openPhoto('assets/3.jpeg')" aria-label="Buka foto surat 3">
+        <img src="assets/3.jpeg" alt="Foto surat 3">
+      </button>
+    </div>
+
+    <div class="typewriter" id="letterClosing"></div>
 
     <div class="signature" id="signature">
       With gratitude, always. ♡
@@ -1564,6 +1621,7 @@ Bagian empat : TYPEWRITER suratnyaaaw
     <button class="replay-button" id="replayButton">
       ↻ READ AGAIN
     </button>
+
 
   </article>
 
@@ -1832,43 +1890,94 @@ PAGE 08 : CLOSING & SURPRISE
 
 // SURAT TYPEWRITER
 
-const letterText = `Hai, terima kasih, ya?
-
+const letterOpeningText = `Hai, terima kasih, ya?
 Terima kasih sudah jadi bagian paling indah di tahun ini.
-
 Terima kasih sudah membuatku merasa dicintai.
-
 Juga, terima kasih untuk semua hal baik yang pernah kamu lakuin untukku.
-
 Meski singkat, harus kuakui aku bahagia sama kamu. Bagian terbaiknya, sama kamu aku bisa jadi diri sendiri.
 
 Oiya, aku minta maaf, ya?
-
 Maaf kalau akhirnya kita jadi seperti ini.
-
 Maaf kalau akhirnya banyak wishlist kita yang nggak terwujud.
-
 Maaf kalau kekuranganku masih banyak sekali.
-
 Maaf untuk semua rasa sakit yang kamu rasakan karena aku.
-
 Sungguh, senang sekali bisa berbagi kisah denganmu.
-
 Aku selalu berharap kita bisa bersama dalam waktu yang lebih lama lagi.
-
 Tapi sayangnya, takdir malah membuat kita jadi asing seperti ini.
 
 Aku nggak pernah benci kamu.
-
 Aku justru benci diriku yang terlalu menyayangimu.
-
 Kamu tahu, sepanjang waktu ini berjalan, aku masih nunggu kamu pulang, entah sampai kapan.
 
 Kadang aku tiba-tiba ingat hal tentang kamu.
-
 Aku kangen bawain kamu makan, aku kangen beliin kamu obat, aku kangen meluk kamu.
+Apa semua itu nggak berarti buat kamu?
 
-Apa semua itu nggak berarti buat kamu?.`;
+Jujur aku kangen suara kamu.
+Aku kangen cerita sama kamu.
+Aku selalu ingat saat-saat kita main, ketawa. Kamu yang selalu datang, waktu aku main ke kostmu, waktu kamu mau berangkat kerja, waktu kamu manggil aku dengan sebutan “my little little”, juga saat kamu memberikanku banyak hal, dan masih banyak lagi.
+Jujur aku nggak tahu kenangan mana yang bisa aku lupa.
+Aku masih ingat semuanya.
+`;
+
+const letterContinuationText = `Dan setelah kamu pergi, bener-bener rasanya hampir semua bagian dari hidupku hilang.
+Semua hal yang dulunya aku suka, sekarang aku jadi benci itu semua.
+Aku bahkan sampe pulang ke rumah, karena semua yang ada di sini mengingatkanku tentang kamu. 
+Aku tersiksa karena itu.
+
+Aku juga semakin benci sama hidupku dan salah satunya adalah orangtuaku. Semua ini terjadi karena orangtuaku, bukan?
+Aku depresi. Setiap hari aku mempertanyakan segala hal yang menjadi alasan kenapa aku harus menerima semua ini.
+
+Aku juga selalu ingat perkataanmu yang selalu minta aku buat nikah sama kamu, kamu yang selalu memohon supaya aku nggak ninggalin kamu.
+Pada akhirnya, kamu juga yang memutus hubungan ini tanpa kejelasan.
+
+Aku nggak semudah itu melepaskan seseorang, karena aku tahu manusia nggak akan ada yang sempurna.
+Dan jika memang kita nggak berjodoh, aku harap kamu bisa lebih menghargai orang yang datang di hidupmu.
+
+Asal kamu tahu, perempuan yang kamu tinggalkan ini adalah sosok yang selalu mendoakanmu agar kamu bahagia dan berhasil dalam hidupmu.
+
+Aku cuma mau bilang.
+Di masa kecilku, aku nggak dipenuhi dengan cinta.
+Di masa kecilku, aku nggak tahu rasanya diperhatikan.
+Aku nggak familiar dengan adanya pelukan jika lelah. Malah hanya ada makian yang kuterima jika aku menangis.
+Aku nggak mengenal cinta dan bagaimana harusnya mencintai.
+Aku minta maaf.
+
+Karena telah membuatmu mencintai dua orang sekaligus.
+Pertama, aku.
+Kedua, anak kecil dalam diriku yang masih belum berhenti menangis.
+
+Dari pertama kita bertemu, aku sudah berjanji nggak akan pernah menyerah apa pun yang terjadi.
+Aku juga pernah berjanji untuk menjagamu seumur hidupku.
+Dan janji itu masih aku pegang sampai kapan pun, selagi keadaan nggak memaksaku untuk menyerah.
+
+Aku selalu berusaha melakukan yang terbaik, even though sometimes I lost my temper. I’m really sorry.
+I never meant to hurt you.
+Aku juga nggak pernah membayangkan kita berpisah secepat ini.
+Tapi mungkin, Tuhan sengaja membuat kita seperti ini agar kita bisa jadi orang yang lebih siap lagi.
+
+Dan untuk yang terakhir kalinya,
+Terima kasih untuk semuanya, ya?
+Terima kasih sudah menerima segala kekuranganku.
+Even though we had to end, I still love you.
+Terima kasih sudah jadi salah satu kebahagiaan terbaik di hidupku.
+Jujur, dari sekian banyaknya manusia yang datang dan pergi, kehadiranmu adalah yang paling aku syukuri.
+Senang rasanya bisa hidup di momen-momen yang ada kamunya.
+
+Maaf untuk segala sikap, ucapan, dan perlakuan yang pernah membuat perasaanmu terluka.
+Aku tahu kekuranganku masih banyak sekali.
+Tapi jujur, aku memberikan versi terbaikku ketika bersamamu.
+
+Semoga, dalam singkatnya kisah kita, hadirku juga benar-benar membahagiakanmu.
+Dan yap, aku rasa aku nggak akan pernah bisa melupakanmu.
+Karena aku memilihmu di saat aku nggak menerima siapa pun yang datang.
+
+Jika nanti kita dipertemukan lagi pada versi terbaik masing-masing,
+Akan kuceritakan bagaimana sulitnya aku melewati hari-hari yang nggak ada kamu di dalamnya.
+`;
+
+const letterClosingText = `“kamu datang disaat aku tidak ingin menerima siapapun,
+dan kamu meninggalkanku disaat aku sangat mencintaimu."`;
 
 
 // MEMORY MULTIPLE CHOICE
@@ -1967,7 +2076,7 @@ const memoryCaptions = [
   'seru banget bahas politik',
 
   // rangkap dua - little pap
-  'Habis hairdrye-an',
+  'Habis hairdryer-an',
   'Kamu mau OTW kerja',
   'OTW kelja juga',
   'pap gamtenk',
@@ -2018,8 +2127,9 @@ function renderMemorySubPage() {
     const grid = document.getElementById('memoryPhotoGrid');
     grid.innerHTML = '';
     const firstPhoto = (memorySubPage - 1) * 6 + 1;
+    const photoCount = memorySubPage === 6 ? 7 : 6;
 
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < photoCount; i++) {
       const photoNumber = firstPhoto + i;
       const src = 'assets/photo' + photoNumber + '.jpg';
       const caption = memoryCaptions[photoNumber - 1] || '';
@@ -2132,7 +2242,7 @@ enterButton.addEventListener('click',()=>{
 
 
 // ==========================================
-// 4. MUSIC
+// 4. MUSICszzz
 // ==========================================
 
 const music = document.getElementById('bgMusic');
@@ -2192,37 +2302,54 @@ music.addEventListener('play',()=>{
 
 
 // ==========================================
-// 5. TYPEWRITER EFFECT
+// 5. TYPEWRITER EFFECTszz
 // ==========================================
 
-const typewriter = document.getElementById('typewriter');
+const letterOpening = document.getElementById('letterOpening');
+const letterContinuation = document.getElementById('letterContinuation');
+const letterPhotos = document.getElementById('letterPhotos');
+const letterClosing = document.getElementById('letterClosing');
 const signature = document.getElementById('signature');
 
-function startTypewriter() {
+function typeLetterPart(element, text, onComplete) {
+  let index = 0;
+  element.textContent = '';
+  element.classList.add('typing');
 
-  clearInterval(typingInterval);
-
-  typewriter.textContent='';
-  signature.style.opacity=0;
-
-  let index=0;
-
-  typingInterval=setInterval(()=>{
-
-    if(index<letterText.length) {
-
-      typewriter.textContent+=letterText[index];
+  typingInterval = setInterval(() => {
+    if (index < text.length) {
+      element.textContent += text[index];
       index++;
-
     } else {
-
       clearInterval(typingInterval);
-      signature.style.opacity=1;
-
+      typingInterval = null;
+      element.classList.remove('typing');
+      if (onComplete) onComplete();
     }
+  }, 35);
+}
 
-  },35);
+function startTypewriter() {
+  clearInterval(typingInterval);
+  typingInterval = null;
 
+  letterOpening.textContent = '';
+  letterContinuation.textContent = '';
+  letterClosing.textContent = '';
+  letterOpening.classList.remove('typing');
+  letterContinuation.classList.remove('typing');
+  letterClosing.classList.remove('typing');
+  letterPhotos.style.display = 'none';
+  signature.style.opacity = 0;
+
+  typeLetterPart(letterOpening, letterOpeningText, () => {
+    typeLetterPart(letterContinuation, letterContinuationText, () => {
+      letterPhotos.style.display = 'grid';
+      typeLetterPart(letterClosing, letterClosingText, () => {
+        signature.style.opacity = 1;
+      });
+    });
+  });
 }
 
 document.getElementById('replayButton').addEventListener('click',()=>{
@@ -2264,7 +2391,7 @@ document.getElementById('modal').addEventListener('click',e=>{
 
 
 // ==========================================
-// 7. MULTIPLE CHOICE QUESTION
+// 7. Bagian tanya tanyaaw
 // ==========================================
 
 const optionContainer = document.getElementById('options');
@@ -2378,7 +2505,7 @@ renderQuestion();
 
 
 // ==========================================
-// 8. FINAL SURPRISE
+// 8. Kejutan terakhirrr!!!
 // ==========================================
 
 const giftButton=document.getElementById('giftButton');
@@ -2397,7 +2524,7 @@ giftButton.addEventListener('click',()=>{
 
 
 // ==========================================
-// 9. KEYBOARD NAVIGATION
+// 9. Nav Keyboarddd
 // ==========================================
 
 document.addEventListener('keydown',e=>{
